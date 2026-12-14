@@ -4,27 +4,22 @@ Drive through the same forest with up to three other bears. This unofficial mod 
 
 ## Download and install
 
-You need Python 3.9 or newer to prepare the modded copy, and the original **Windows** game archive. On Linux, run the game through Wine.
+### Windows
 
-1. Open the game's itch.io page and choose **Download Now**. To download for free, select **No thanks, just take me to the downloads**, then download **Windows – EnviroBear2000.zip**. [Captain Games on itch.io](https://captaingames.itch.io/enviro-bear-2000)
-2. In this repository's **Releases** section, open **v3.1** and download `EnviroBearMultiplayer-Mod-v3.1.zip` from **Assets**. Extract the mod ZIP. The original game ZIP can stay zipped.
-3. Open a terminal in the extracted mod folder, where `install_mod.py` is located, and run the command for your system. Change the path if the original ZIP is saved elsewhere.
+1. Download **Windows – EnviroBear2000.zip** from the game's itch.io page. Select **Download Now**, then **No thanks, just take me to the downloads** for the free download. Keep the game ZIP as it is. [Captain Games on itch.io](https://captaingames.itch.io/enviro-bear-2000)
+2. Download [`Install-LAN-Mod.exe`](Install-LAN-Mod.exe) using the download button on its GitHub file page. If you already used **Code → Download ZIP**, extract the repository ZIP once and find the installer in its top-level folder.
+3. Double-click `Install-LAN-Mod.exe` and select the original `EnviroBear2000.zip`. The installer creates a new `EnviroBear2000-LAN-v3.1` folder next to the game ZIP and shows the exact path when it finishes.
+4. Open that folder and double-click `BearLobby.exe`.
 
-**Windows (PowerShell)**
+### Linux
 
-```powershell
-python install_mod.py "$env:USERPROFILE\Downloads\EnviroBear2000.zip"
-```
-
-Use `py -3` in place of `python` if that's how you normally run Python on Windows.
-
-**Linux**
+Download and extract [the Python installer ZIP](release/EnviroBearMultiplayer-Mod-v3.1.zip). Open a terminal in the extracted folder containing `install_mod.py`. Use Python 3.9 or newer and replace the example path with the location of your original **Windows** game ZIP.
 
 ```bash
-python3 install_mod.py "$HOME/Downloads/EnviroBear2000.zip"
+python3 install_mod.py "/path/to/EnviroBear2000.zip"
 ```
 
-The installer checks the original files and creates a new `EnviroBear2000-LAN-v3.1` folder next to the game ZIP. The original game stays intact. Open the new folder and run `BearLobby.exe`. On Linux, open a terminal in the new folder and run `wine BearLobby.exe`.
+Open a terminal in the new `EnviroBear2000-LAN-v3.1` folder and run `wine BearLobby.exe`. Both installers check the original files and leave the original archive intact.
 
 ## Play on a local network
 
@@ -40,4 +35,4 @@ The default TCP ports are **28700** for the lobby and **28701** for the game. Pl
 
 The v3.1 package was verified against the Windows ZIP from Captain Games. Two locally installed instances completed three automated rounds with matching maps and scoreboards. The v3.1 mod was also tested on a physical LAN between Windows and Linux Mint with Wine through the start of the second round.
 
-The release asset contains the LAN mod and its installer. The installer builds `EnviroBearExtended.exe` locally from your own copy of Justin Smith's game. The bundled pefile library includes its MIT license.
+The installers build `EnviroBearExtended.exe` locally from your own copy of Justin Smith's game. The Python package includes the pefile library and its MIT license.
